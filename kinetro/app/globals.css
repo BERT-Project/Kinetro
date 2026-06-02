@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------------------
+   Kinetro design system — "Warm Sage"
+   Headspace-inspired: soft, rounded, calm, lots of whitespace.
+---------------------------------------------------------------------------- */
+@theme {
+  /* Brand palette */
+  --color-sage: #7c9a7e;
+  --color-sage-deep: #5f7c61;
+  --color-sage-100: #e7eee8;
+  --color-sage-50: #f1f6f1;
+  --color-sand: #e8c39e;
+  --color-sand-soft: #f3ddc4;
+  /* Headspace-style vivid (but calm) card fills + soft pastel variants */
+  --color-butter: #f1c977;
+  --color-butter-soft: #f8e6bb;
+  --color-clay: #e2966b;
+  --color-clay-soft: #f1cdb6;
+  --color-sky: #9dbfc9;
+  --color-sky-soft: #d2e2e6;
+  --color-bone: #f7f4ee;
+  --color-cream: #fbf9f4;
+  --color-ink: #2e3a30;
+  --color-ink-soft: #5b675c;
+
+  /* Typography */
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* Rounding — organic, generous */
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+  --radius-4xl: 2.5rem;
+
+  /* Soft shadows */
+  --shadow-soft: 0 18px 50px -18px rgb(46 58 48 / 0.22);
+  --shadow-card: 0 4px 24px -10px rgb(46 58 48 / 0.16);
+}
+
+:root {
+  --background: var(--color-bone);
+  --foreground: var(--color-ink);
+}
+
+/* Give the root a real background so overscroll / rubber-band never reveals the
+   browser's default white canvas behind the page (e.g. below the dark footer).
+   overscroll-behavior also suppresses the bounce-reveal in Chromium/Firefox. */
+html {
+  background-color: var(--color-bone);
+  overscroll-behavior: none;
+}
+
+body {
+  overscroll-behavior: none;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Slightly larger base for the older demographic */
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* Lenis smooth scroll (per darkroomengineering recommended styles) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background: var(--color-sand-soft);
+  color: var(--color-ink);
+}
